@@ -57,23 +57,23 @@ Hi Sam. Piercing with Jo, Sat 17 Jan, 2:00 pm
    - Box 2: "[Shop] may also text me review requests and offers."
 
    Under both: the shop's name, mailing address and contact; "I can withdraw any time. Reply STOP to opt out, HELP for help. Message and data rates may apply. Message frequency varies"; links to terms and privacy. Neither box blocks the next step.
-2. **Health.** Opens with a short plain notice: what is collected, why, who sees it, how long it is kept, and that service providers may store it outside Canada. The client must agree before the questions appear; the wording version and time are saved. Someone who declines is told to message their artist and do it in person. Then yes/no questions set by appointment type. Always includes the by-law's four risk conditions: diabetes; skin sensitivity to soaps, disinfectants, pigments or dyes; haemophilia or bleeding history; medications such as blood thinners. Every "yes" offers a short optional note or "I'd rather discuss this in person".
+2. **Health.** Opens with a short plain notice: what is collected, why, who sees it, how long it is kept, and that service providers may store it outside Canada. The client must agree before the questions appear; the wording version and time are saved. Someone who declines is told to message their artist and do it in person; staff then use **Done on paper** (section 6). Then yes/no questions set by appointment type. Always includes the by-law's four risk conditions: diabetes; skin sensitivity to soaps, disinfectants, pigments or dyes; haemophilia or bleeding history; medications such as blood thinners. Every "yes" offers a short optional note or "I'd rather discuss this in person".
 3. **Sign.** What the procedure involves, the by-law risk warnings, the written aftercare sheet including signs of infection (must be opened or scrolled before continuing), the shop's deposit rules, then the shop's waiver. Sign by drawing or by typing a name.
 4. **Deposit.** Repeats the amount and deposit rules above the button. The button says what happens: "Pay $80 deposit". Opens Stripe's hosted payment page (card, Apple Pay, Google Pay).
 
 **Done.** A tick draws once, then the date, address, prep notes and what to bring (photo ID, never a health card). From then on the link is a locked receipt: date, prep notes, what to bring, aftercare sheet and deposit status. It never shows health answers or the waiver again.
 
 **Rules**
-- **Any "yes" to a flagged question pauses the deposit.** The client can still sign, then sees "Your artist will take a quick look before you pay". That screen has a "Copy message for my artist" button ("I've finished my form, it needs your OK"), ready to paste into the chat, with no health detail.
+- **Any "yes" to a flagged question pauses the deposit.** The client can still sign, then sees "Your artist will take a quick look before you pay" (or "at your form" if no deposit is owed). That screen has a "Copy message for my artist" button ("I've finished my form, it needs your OK"), ready to paste into the chat, with no health detail.
 - **Approve** reopens the deposit. If the client confirmed texts, they get one saying to open the link in their Instagram chat with the artist; otherwise the artist tells them there. The link itself is not in the text, because only its hash is stored.
 - **Decline** closes the appointment with the reason "declined", which only staff see. It cannot be undone; the artist makes a new appointment instead. If a deposit was already paid, the owner is prompted to refund it.
-- Reopening a half-finished link shows only which steps are done. It never redisplays any saved detail or answer. On a different browser it first asks for the date of birth already given, with five tries before staff must send a new link.
+- Reopening a half-finished link shows only which steps are done. It never redisplays any saved detail or answer. On a different browser it first asks for the date of birth already given, with five tries before staff must send a new link. A finished link does the same.
 - After paying, and whenever the link is opened with a payment started, the server checks with Stripe before drawing the page. If the result is not in yet: "Confirming your payment. You don't need to pay again", with no pay button. If the client backed out or the card failed, step 4 returns with a plain message.
 - If the shop's Stripe is not active, step 4 says the shop will arrange the deposit and the client's side is finished. Staff see "Shop to collect".
 - A deposit of $0 skips step 4 (walk-ins, trusted regulars).
 - Opening a link never uses it up, because chat apps fetch links for previews. The preview shows the shop name only.
 - Wrong, expired or replaced links all show the same page: "This link isn't active. Message your artist for a new one."
-- A genuine link to a cancelled or declined booking says: "This booking isn't going ahead. Message your artist", plus the deposit's state if there is one (refunded, refund on its way, kept).
+- A genuine link to a cancelled, declined or missed booking says: "This booking isn't going ahead. Message your artist", plus the deposit's state if there is one (refunded, refund on its way, kept).
 
 ## 5. Under-18s
 
@@ -109,14 +109,14 @@ Phone-first, because artists live on their phones. Staff log in with a code sent
 
 **New appointment:** type (tattoo, body piercing, ear piercing), what and where on the body, client first name, date and time, artist, deposit amount (pre-filled by type). Then **Copy link**. The full link is shown once, with a QR code beside it so a walk-in can scan it with their own phone. **Walk-in** pre-fills today, now and $0. Clients never fill in the form on a staff member's signed-in phone.
 
-**New link** makes another and kills the old one, including copies already sent to a guardian, and says so. It asks "Same client?" If not, everything entered so far is cleared.
+**New link** makes another and kills the old one, including copies already sent to a guardian, and says so. It asks "Same client?" If not, staff enter the new first name and everything entered so far is cleared. If a deposit has been paid, this is blocked and staff are told to make a new appointment. **[Call]**
 
-**List:** upcoming clients, each with Health, Signed and Deposit, plus one plain status. When several apply, the highest in this table wins. Past appointments nobody closed stay pinned at the top with two buttons: **Session done** and **Didn't happen**.
+**List:** upcoming clients, each with Health, Signed and Deposit, plus one plain status. When several apply, the highest in this table wins. Past appointments nobody closed stay pinned at the top with two buttons: **Session done** and **Didn't happen**. A plain **Closed** link under the list opens finished and cancelled appointments, newest first. A closed appointment with money still to sort out (a dispute, an unexpected payment, or a no-show deposit nobody has decided on) stays pinned until an owner settles it. **[Call]**
 
 | Status | Meaning |
 |---|---|
+| Payment problem | Disputed, or paid when it should not have been. Shows even on a closed appointment |
 | Done / Cancelled / Declined / Didn't happen | Closed |
-| Payment problem | Disputed, or paid when it should not have been |
 | Needs your review | A health answer needs Approve or Decline |
 | Waiting on client | Any client step unfinished |
 | Shop to collect | Client finished, but the deposit must be taken another way |
@@ -133,13 +133,15 @@ Health, signature, deposit and in-shop checks are stored separately; the status 
 - **Before starting:** ID checked (type only, matches name and date of birth), not under the influence, skin at the site clear, nothing changed in health answers, procedure and signs of infection explained (to the guardian too, for a minor).
 - **Something's different:** staff can correct the name or date of birth, or mark that a health answer changed. The age rules run again, the affected steps reopen on the same link, the old signed record is kept and marked replaced, and the deposit stays attached. If the client turns out to be below the minimum age, staff are prompted to cancel and refund.
 - **Paid another way** (e-transfer or cash): amount, who recorded it, when. **Waive deposit.**
+- **Deposit returned:** for e-transfer or cash, an owner records that the shop gave the money back, how and when. We cannot send that money. **[Call]**
+- **Done on paper:** for a client who will not do the health form or waiver online. Staff confirm both paper forms are filled in and signed. Who and when are saved, Health and Signed count as done, and the deposit opens. The paper stays with the shop, the printed record says so, and we treat the booking as signed for retention. **[Call]**
 - **Refund** (full only) and **Keep deposit**. The refund dialog says Stripe's fee is usually not returned.
 - **Reschedule**, **Cancel**, **New link**.
 - **Session done:** confirms who performed it, the actual time, and that aftercare was explained in person, then schedules aftercare texts. It is blocked until the ID check and, for minors, every guardian step is done. Anything else unfinished shows a warning.
 - **Didn't happen:** closes it as a no-show; the owner then keeps or refunds the deposit.
 - **Print record.**
 
-**Roles:** an owner sees everyone in the shop. An artist sees only their own clients. Artists can record **Paid another way**; only an owner can refund, waive or keep a deposit. Every money action records who and when. We set up staff by hand.
+**Roles:** an owner sees everyone in the shop. An artist sees only their own clients. Artists can record **Paid another way**; only an owner can refund, waive, keep or return a deposit. Every money action records who and when. We set up staff by hand.
 
 **Changing an appointment**
 - A new date keeps completed steps, moves the link's expiry and moves the deposit record. No new charge.
@@ -195,7 +197,7 @@ At signing, the server saves one unchangeable record: the exact procedure descri
 
 For a minor, the same record is saved when the guardian finishes step 3 at home, marked "signature on paper". When staff tap **Form signed**, a second linked record adds who checked, the ID types, the type of relationship proof and the time. The printout says the signed original is on paper under the same record number. Wording lives in numbered versions that are never edited. A correction creates a new record.
 
-**Print record** gives a page with the client details by-law s.9(1)(a) asks for: name, address, phone, date of birth; date, time and nature of the procedure; body site; technician; and copies of the consents and information given. Each has a sequential record number for the shop. The by-law asks for a bound book with numbered pages, so **we do not claim to replace the paper book** until the shop's inspector confirms electronic records are fine.
+**Print record** gives a page with the client details by-law s.9(1)(a) asks for: name, address, phone, date of birth; date, time and nature of the procedure; body site; technician; and copies of the consents and information given. For a minor, the phone number is the guardian's and is labelled that way **[Call]**. Each has a sequential record number for the shop. The by-law asks for a bound book with numbered pages, so **we do not claim to replace the paper book** until the shop's inspector confirms electronic records are fine.
 
 Records are web pages laid out for printing; staff can save them as PDF from the browser. There is no separate PDF generator.
 
@@ -254,8 +256,8 @@ The companion UI spec, `2026-12-24-intakeink-ui-design.md`, covers every screen,
 - One Cloudflare Worker (TypeScript, Hono, server-rendered JSX) serving client pages, staff pages, webhooks and scheduled jobs. D1 for data, R2 for files. Workers Paid, about US$5 a month plus texts.
 - `intakeink.com` for client links and public pages; `app.intakeink.com` for staff. The domain's DNS moves to Cloudflare.
 - Staff login by Cloudflare Access with emailed one-time codes. The Worker verifies Access's signed token and matches the email to a staff row. This suits a hand-set-up shop; replace it before self-serve signup.
-- Dependencies: Hono, the Stripe SDK, and a small library to verify the Access token. Telnyx by plain HTTP. Signature drawing is a small script of our own.
-- Shop setup is a config file loaded by a script: details, branding, staff, questions, wording versions, deposit defaults, age rules.
+- Dependencies: Hono, the Stripe SDK, and a small library to verify the Access token. Telnyx by plain HTTP. A small generator for the QR code. Signature drawing is a small script of our own.
+- Shop setup is a config file loaded by a script: details, branding, staff, questions, wording versions, deposit defaults, prep notes for each appointment type, age rules.
 - Separate test and live environments. Test mode uses Stripe test keys and never sends real texts.
 - Every row carries `shop_id`, so a second shop needs no rewrite.
 
@@ -271,7 +273,7 @@ File layout, exact table columns, visual design within section 11, exact screen 
 
 None of this blocks building with sample content. All of it blocks the first real client.
 
-1. Current tattoo and piercing waivers, aftercare sheets, a short description of each procedure, and its own minor form for ear piercing. We do not write waiver wording. We check the aftercare sheets against the by-law's Appendix A.
+1. Current tattoo and piercing waivers, aftercare sheets, a short description of each procedure, and its own minor form for ear piercing. Also prep notes for each type (such as "eat first"), the photo ID and proof of relationship it accepts, and whether "If you're not sure, choose Yes and add a note" may appear above the health questions. We do not write waiver wording. We check the aftercare sheets against the by-law's Appendix A.
 2. Deposit amounts, and the cancellation and reschedule rules.
 3. Whether it has a Stripe account, and whether deposits go to the shop or to each artist. *This design assumes the shop.* If it has one, whether a second account under the same login is acceptable.
 4. Legal name, business number, mailing address and contact, for Stripe and to register the texting number. Telnyx also wants a named contact, a live website or social page, a matching contact email, and public terms, privacy and sample consent pages, which we host. Approval can take from days to several weeks, so start early.
