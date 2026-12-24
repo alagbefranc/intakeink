@@ -15,7 +15,7 @@ It is for a Winnipeg shop that does both tattoos and piercings, and that has agr
 - Aftercare texts work for a Canadian shop, with different instructions for tattoos and piercings.
 - It feels great on a phone, opens cleanly from an Instagram DM, resumes where the client stopped, and never asks for an account.
 - Health concerns reach the artist before the client pays.
-- We set it up for the shop with its own waiver, wording and branding.
+- We set it up for the shop with its own waiver, wording and logo.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -42,7 +42,7 @@ It is for a Winnipeg shop that does both tattoos and piercings, and that has agr
 
 ## 4. The client's experience
 
-One column, one main button per screen, shop logo and colour at the top, progress across four steps. Every step saves to the server, so the same link resumes at the first unfinished step.
+One column, one main button per screen, shop logo at the top, progress across four steps. Every step saves to the server, so the same link resumes at the first unfinished step.
 
 ```
 [ Shop logo ]
@@ -239,13 +239,13 @@ A daily job deletes what is due. An owner can place a hold on one client's recor
 
 The companion UI spec, `2026-12-24-intakeink-ui-design.md`, covers every screen, component and animation, each based on real products in Refero **[Owner]**. Exact motion timing comes from Emil Kowalski's skills, because Refero shows still images. The rules below always apply.
 
-- Follow the shop's branding: logo, one accent colour, legible text contrast whatever the colour. Plain header if there is no logo.
+- **The look is the owner's brand [Owner]:** bright yellow and black on white cards over a pale dotted canvas, Poppins headlines, Inter text, pill buttons. The shop's logo leads every client page; shops do not get their own colour in the pilot **[Call]**. Shop name in type if there is no logo.
 - Labels, not placeholders. Inputs at least 16px so iPhones do not zoom. Correct keyboards for phone and dates. Zoom is never disabled.
 - Press feedback on every button (100–160ms). Step changes under 300ms. The final tick is the only flourish. Nothing moves for people who ask for reduced motion.
 - Works without a mouse, with a screen reader, and with typed signatures.
 - **Images must look completely real, with no hint of AI [Owner].** In order of preference: the shop's own photos (studio, artists, real work); then licensed photographs by real photographers. If neither fits, the screen has no image, because every screen must work without one.
   - Never use a generated image to show the shop, its artists, its clients, tattoos, piercings or healing. Clients would take it as the shop's real work.
-  - No illustrations, 3D renders, stock-looking smiles, plastic skin, fake ink or glossy gradients.
+  - The brand's small flat icons may sit in the first and last headlines. Otherwise no illustrations, 3D renders, stock-looking smiles, plastic skin, fake ink or glossy gradients.
   - Photos stay natural: real light, real skin texture, no heavy filters. Anyone recognisable has agreed to be shown.
   - Images never slow the form: fixed space reserved, compressed, and none on the health, signing or payment steps.
 - Nothing jumps while loading. The client page should be usable in under 2 seconds on mid-range 4G.
@@ -286,7 +286,7 @@ None of this blocks building with sample content. All of it blocks the first rea
 ## 15. Decided by the owner on 2026-12-24
 
 - **Storage: Cloudflare only, for now.** Canadian storage through a second provider was considered (about US$30 a month in total instead of US$5) and not chosen. The closest rival does promise Canadian storage to Canadian shops, so revisit this if the shop or its insurer asks for it (section 14, item 9), and before the second shop, because moving real records later is harder.
-- **Look and motion: every page, component and animation is based on Refero research.** The companion UI spec records the references.
+- **Look and motion: the owner's own brand, with every page, component and animation based on Refero research.** The companion UI spec records both.
 
 ## Sources
 
