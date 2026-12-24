@@ -207,7 +207,7 @@ All of this is in place before the first real client.
 - **Shop separation:** every query is limited by the shop from the staff session, never from the request. The artist limit is enforced the same way. Tests cover both.
 - **Viewing records:** one route checks the login, shop and role, writes the access log, then sends the file. If the log cannot be written, the file is not sent. No shareable file links.
 - **Where data lives:** health answers, signatures and signed records are files in private storage (R2), so they can really be deleted. The database (D1) holds contact details, dates, statuses and whether a health flag exists, but never the answers. All storage goes through one module so it can move later.
-- **Location:** Cloudflare cannot guarantee storage in Canada. The privacy notice says data may be stored and processed outside Canada. *See open question 1.*
+- **Location:** Cloudflare only, for now **[Owner]**. Cloudflare cannot guarantee storage in Canada, so the health notice and privacy page say data may be stored and processed outside Canada, and we never tell a shop or client otherwise.
 - **Logs** never contain form contents, tokens, names or phone numbers. Cloudflare's automatic request logs are switched off, because they record addresses that contain the link token.
 - **Input:** everything validated on the server, prepared statements only, output escaped, strict content security policy, cross-site request protection on every form.
 - **Secrets** in Worker secrets only. Stripe and Telnyx webhook signatures verified on the raw body.
@@ -234,6 +234,8 @@ A daily job deletes what is due. An owner can place a hold on one client's recor
 **Paperwork before launch:** privacy page, terms, a short data agreement between us and the shop, and a one-page breach plan. We draft them; a lawyer should read them.
 
 ## 11. Look and feel
+
+The companion UI spec, `2026-12-24-intakeink-ui-design.md`, covers every screen, component and animation, each based on real products in Refero **[Owner]**. Exact motion timing comes from Emil Kowalski's skills, because Refero shows still images. The rules below always apply.
 
 - Follow the shop's branding: logo, one accent colour, legible text contrast whatever the colour. Plain header if there is no logo.
 - Labels, not placeholders. Inputs at least 16px so iPhones do not zoom. Correct keyboards for phone and dates. Zoom is never disabled.
@@ -273,18 +275,10 @@ None of this blocks building with sample content. All of it blocks the first rea
 7. A printer staff can use from a phone.
 8. Its insurer's answer on ID copies, waiver wording, how long to keep records, and where data is stored.
 
-## 15. Open questions for the owner
+## 15. Decided by the owner on 2026-12-24
 
-1. **Should client data be stored in Canada?** This decides the database, so it must be settled before the plan.
-
-| | Cloudflare storage (as written here) | Canadian storage |
-|---|---|---|
-| What changes | Nothing | The Worker stays on Cloudflare. The database and files move to Supabase's Canadian region |
-| Cost | About US$5 a month | About US$30 a month in total |
-| What we can tell shops | "May be stored outside Canada" | "Stored in Canada". Stripe, Telnyx and page processing can still be elsewhere |
-| Trade-off | One provider, simplest | A second provider to secure, but ordinary database transactions make payments simpler |
-
-**Recommendation: Canadian storage.** The closest rival already promises it to Canadian shops, these are health answers, and moving later means moving real records. We found no law that requires it, but did not get a legal opinion. If chosen, sections 7, 10 and 12 change where they name D1, R2 and the 30-day restore window; nothing the shop or client sees changes except the privacy wording.
+- **Storage: Cloudflare only, for now.** Canadian storage through a second provider was considered (about US$30 a month in total instead of US$5) and not chosen. The closest rival does promise Canadian storage to Canadian shops, so revisit this if the shop or its insurer asks for it (section 14, item 8), and before the second shop, because moving real records later is harder.
+- **Look and motion: every page, component and animation is based on Refero research.** The companion UI spec records the references.
 
 ## Sources
 
