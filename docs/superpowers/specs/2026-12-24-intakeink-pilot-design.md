@@ -73,7 +73,7 @@ Hi Sam. Piercing with Jo, Sat 17 Jan, 2:00 pm
 - A deposit of $0 skips step 4 (walk-ins, trusted regulars).
 - Opening a link never uses it up, because chat apps fetch links for previews. The preview shows the shop name only.
 - Wrong, expired or replaced links all show the same page: "This link isn't active. Message your artist for a new one."
-- A genuine link to a cancelled, declined or missed booking says: "This booking isn't going ahead. Message your artist", plus the deposit's state if there is one (refunded, refund on its way, kept).
+- A genuine link to a cancelled, declined or missed booking says: "This booking isn't going ahead. Message your artist", plus the deposit's state if there is one (refunded, refund on its way, returned, kept).
 
 ## 5. Under-18s
 
@@ -109,9 +109,9 @@ Phone-first, because artists live on their phones. Staff log in with a code sent
 
 **New appointment:** type (tattoo, body piercing, ear piercing), what and where on the body, client first name, date and time, artist, deposit amount (pre-filled by type). Then **Copy link**. The full link is shown once, with a QR code beside it so a walk-in can scan it with their own phone. **Walk-in** pre-fills today, now and $0. Clients never fill in the form on a staff member's signed-in phone.
 
-**New link** makes another and kills the old one, including copies already sent to a guardian, and says so. It asks "Same client?" If not, staff enter the new first name and everything entered so far is cleared. If a deposit has been paid, this is blocked and staff are told to make a new appointment. **[Call]**
+**New link** makes another and kills the old one, including copies already sent to a guardian, and says so. It asks "Same client?" If yes, a new link is always allowed. If not, staff enter the new first name, and everything entered so far is cleared, including staff checks. If a deposit has been paid or the form is signed (online or on paper), changing the client is blocked and staff are told to make a new appointment. **[Call]**
 
-**List:** upcoming clients, each with Health, Signed and Deposit, plus one plain status. When several apply, the highest in this table wins. Past appointments nobody closed stay pinned at the top with two buttons: **Session done** and **Didn't happen**. A plain **Closed** link under the list opens finished and cancelled appointments, newest first. A closed appointment with money still to sort out (a dispute, an unexpected payment, or a no-show deposit nobody has decided on) stays pinned until an owner settles it. **[Call]**
+**List:** upcoming clients, each with Health, Signed and Deposit, plus one plain status. When several apply, the highest in this table wins. Past appointments nobody closed stay pinned at the top with two buttons: **Session done** and **Didn't happen**. A plain **Closed** link under the list opens finished and cancelled appointments, newest first. A closed appointment with money still to sort out (a dispute, an unexpected payment, a failed refund, or a paid deposit on a cancelled, declined or missed booking that nobody has refunded, returned or kept) stays pinned until an owner settles it. **[Call]**
 
 | Status | Meaning |
 |---|---|
@@ -134,17 +134,18 @@ Health, signature, deposit and in-shop checks are stored separately; the status 
 - **Something's different:** staff can correct the name or date of birth, or mark that a health answer changed. The age rules run again, the affected steps reopen on the same link, the old signed record is kept and marked replaced, and the deposit stays attached. If the client turns out to be below the minimum age, staff are prompted to cancel and refund.
 - **Paid another way** (e-transfer or cash): amount, who recorded it, when. **Waive deposit.**
 - **Deposit returned:** for e-transfer or cash, an owner records that the shop gave the money back, how and when. We cannot send that money. **[Call]**
-- **Done on paper:** for a client who will not do the health form or waiver online. Staff confirm both paper forms are filled in and signed. Who and when are saved, Health and Signed count as done, and the deposit opens. The paper stays with the shop, the printed record says so, and we treat the booking as signed for retention. **[Call]**
+- **Done on paper:** for a client who will not do the health form or waiver online. Staff confirm both paper forms are filled in and signed. They first type in any missing legal name, date of birth, address and phone from the paper, and the age rules run as usual; the text boxes stay unticked. They also confirm the artist has read the health answers and is happy to go ahead. A health flag already raised online must be approved or declined first. Then a numbered record marked "done on paper" is saved, with who and when but no answers or signature in it, Health and Signed count as done, and the deposit opens. For a minor this replaces only the guardian's steps at home: all four in-shop steps are still required, and **Form signed** links to this record. The paper stays with the shop, the printed record says so, and we treat the booking as signed for retention. **[Call]**
 - **Refund** (full only) and **Keep deposit**. The refund dialog says Stripe's fee is usually not returned.
 - **Reschedule**, **Cancel**, **New link**.
-- **Session done:** confirms who performed it, the actual time, and that aftercare was explained in person, then schedules aftercare texts. It is blocked until the ID check and, for minors, every guardian step is done. Anything else unfinished shows a warning.
-- **Didn't happen:** closes it as a no-show; the owner then keeps or refunds the deposit.
+- **Session done:** confirms who performed it, the actual time, and that aftercare was explained in person, then schedules aftercare texts. It is blocked until a date of birth is saved, the ID check is done and, for minors, every guardian step is done. Anything else unfinished shows a warning.
+- **Didn't happen:** closes it as a no-show; the owner then keeps or refunds the deposit. Until the record is deleted, staff can change it to **Session done** from the Closed list, with the same checks. Money already refunded stays refunded.
 - **Print record.**
 
 **Roles:** an owner sees everyone in the shop. An artist sees only their own clients. Artists can record **Paid another way**; only an owner can refund, waive, keep or return a deposit. Every money action records who and when. We set up staff by hand.
 
 **Changing an appointment**
-- A new date keeps completed steps, moves the link's expiry and moves the deposit record. No new charge.
+- A new date keeps the client's completed steps, moves the link's expiry and moves the deposit record. No new charge.
+- Any change of date, procedure, name or date of birth clears every in-shop check, including **Guardian present**, **ID checked** and **Form signed**. The old entries stay on file.
 - If the new date or procedure changes the age rules or the waiver that applies, the affected steps reopen and the client must redo them.
 - Every session gets a new appointment, health form and signature, including later sessions on the same tattoo.
 
@@ -155,12 +156,13 @@ Health, signature, deposit and in-shop checks are stored separately; the status 
 - Charge immediately. No card holds, because they last about 7 days.
 - Amounts come from the appointment on the server, never from the browser. Currency is CAD.
 - One live deposit per appointment, enforced by the database. Cards only, including Apple Pay and Google Pay; slower bank methods are switched off.
-- An open Stripe payment page is reused, and lasts 30 minutes. Cancel, Decline, Paid another way, Waive, New link and reopened steps all close it at Stripe first. If Stripe says it is already paid, the action stops and shows that.
+- An open Stripe payment page is reused, and lasts 30 minutes. Cancel, Decline, Session done, Didn't happen, Paid another way, Waive, New link and reopened steps all close it at Stripe first. A closed booking never offers payment; after Session done the link shows the receipt. If Stripe says it is already paid, the action stops and shows that.
 - Only a verified Stripe webhook, or a direct server check with Stripe, marks a deposit paid. The return page never does.
 - Webhooks may repeat or arrive out of order. The event ID and the status change are saved together in one D1 `batch()`, using conditional updates that check the expected prior state. If the update changes nothing, the event is not treated as handled: the server fetches the current state from Stripe and saves that. Refunds and disputes started in Stripe's own dashboard are picked up the same way.
 - Refunds: claim the row in the database first, then call Stripe with a key tied to that row, then confirm by webhook. A scheduled job compares every unsettled deposit with Stripe.
 - Any payment that arrives when none was due is recorded and flagged for the owner to refund. It is not refunded automatically.
-- A dispute marks the deposit "Disputed" and locks Refund. Evidence is handled in Stripe.
+- A dispute marks the deposit "Disputed" and locks Refund. Evidence is handled in Stripe. When Stripe closes the dispute, a win sets the deposit back to paid and unlocks Refund; a loss marks it "Lost to dispute". Either one clears Payment problem.
+- After a refund or return, nothing more is owed on that booking. The Deposit step stays done and the link shows "refunded" or "returned".
 - Nothing about health or the procedure, and no client link, goes into Stripe descriptions, metadata or return addresses.
 
 **Default deposit rules, for the shop to confirm [Call]:** comes off the final price; one reschedule with 48 hours' notice moves it; late cancel or no-show, the shop keeps it; artist cancels, full refund; multi-session pieces take one deposit, applied to the last session.
@@ -173,7 +175,7 @@ One toll-free number and one messaging profile for the shop, through Telnyx. A s
 |---|---|---|
 | "Reply YES to get texts from [Shop]" | As soon as a box is ticked | A ticked box |
 | Confirmation | When all client steps are finished | Box 1 |
-| Cleared to pay | When a health flag is approved | Box 1 |
+| Cleared to pay | When a health flag is approved and a deposit is still owed | Box 1 |
 | Day-one aftercare | 10:00 the day after the session | Box 1 |
 | Week-one check-in | 10:00, seven days after | Box 1 |
 | Review request | 11:00, nine days after | Box 2 |
@@ -219,11 +221,11 @@ All of this is in place before the first real client.
 | Data | Kept |
 |---|---|
 | ID | No image or number, ever. Only type, who checked and when |
-| Never signed | Everything the client entered is deleted 30 days after the appointment date |
+| Never signed, and not marked Session done | Everything the client entered is deleted 30 days after the appointment date |
 | Signed, then marked cancelled, declined or didn't happen | Health answers, signature, address and date of birth deleted 30 days later |
 | Signed, but nobody closed the appointment | Never deleted automatically; staff are prompted to close it |
-| Signed record after a procedure, with contact and guardian details | No deletion until the shop sets a period. Never less than 2 years, which is the provincial guideline's minimum, not the full time someone has to make a claim |
-| Minor's record | As above, and never before age 20 |
+| Any record after a procedure, signed or not, with contact and guardian details | No deletion until the shop sets a period. Never less than 2 years, which is the provincial guideline's minimum, not the full time someone has to make a claim |
+| Minor's record after a procedure | As above, and never before age 20 |
 | Deposits and refunds | 7 years, with the client's name removed when their record goes |
 | Sent texts | 1 year |
 | Text consent and STOP | While relied on, plus 3 years |

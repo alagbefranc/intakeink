@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),fs=require('fs');
+require('esbuild').buildSync({entryPoints:['toys.js'],bundle:true,outfile:'toys.out.js',format:'iife',logLevel:'error'});
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1240,height:640}});p.on('pageerror',e=>console.log(e.message));await p.setContent('<body></body>');await p.addScriptTag({path:'toys.out.js'});const N=await p.evaluate(()=>names);const im=[];await Promise.all([0,1,2,3].map(async w=>{const p=await b.newPage();await p.setContent('<body></body>');await p.addScriptTag({path:'toys.out.js'});for(const n of N.filter((_,i)=>i%4===w)){const u=await p.evaluate(n=>draw(n,800),n);
+ // downscale for smooth edges
+ const v=await p.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,360,360);return c.toDataURL('image/webp',.9)},u);
+ fs.writeFileSync('img/'+n+'.webp',Buffer.from(v.split(',')[1],'base64'));im.push([n,v])}}))
+await p.setContent('<body style="margin:0;background:#f2f2f2;display:grid;grid-template-columns:repeat(4,310px)">'+im.map(([n,v])=>`<div style="text-align:center;font:14px Arial"><img width=290 src="${v}"></div>`).join(''));await p.screenshot({path:'toys.png'});await b.close();for(const n of N)console.log(n,fs.statSync('img/'+n+'.webp').size)})()

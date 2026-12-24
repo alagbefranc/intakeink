@@ -6,7 +6,15 @@ How to read this: every link goes to the real screen in Refero that we studied. 
 
 ## Decided by the owner
 
-**The look is the owner's own brand**, supplied on 2026-12-24. It replaces the two directions drawn earlier. Section 2 has the rules; [this drawing](mockups/brand-six-screens.png) shows six screens in it.
+**The look is the owner's own brand**, supplied on 2026-12-24.
+
+**Being revised.** The owner saw the first version in this brand and did not like it. It used the colours but left out the character. A second version is waiting for the owner's answer: [picture](mockups/prototype-v2.png), [source](prototype/README.md). **Section 2 and the drawings in this file still describe the first version. Do not build from them.** If the second version is approved, section 2 is rewritten from it and these change:
+
+- Signing becomes "type it, then ink it". The typed name lands on the pad as a blue stencil. The client traces it or signs their own way, or taps **Ink it for me**, which is the full route for keyboard and screen reader users. The record keeps the typed name, the ink and which way it was done.
+- Our own clay-style 3D objects sit in headlines and card corners. The pilot design's image rule needs that exception. Photos still must be real.
+- AffectUI (MIT licence) supplies the switch, text field, buttons and decision inbox. It needs React 19, so it adds about 60 KB to pages that use it, and signing must still work by typing if scripts fail.
+
+Behaviour gaps from the last review, to close in the same rewrite: red final step on Cancel, Decline and Refund only; Payment problem and undecided deposits as main actions on S6; pinned money rows on S1; **Mark as returned** for cash and e-transfer, owners only; a printed record for Done on paper; C10 when no deposit is owed; "Guardian's phone" on a minor's printed record; what the Closed list looks like.
 
 The other gaps this research found are now settled as defaults in the pilot design, marked **[Call]** there: closed appointments, returned cash, a new link for someone else, Done on paper, prep notes, and whose phone number a minor's record shows. Accepted ID, accepted proof and the "not sure, choose Yes" line come from the shop (P14). A text stuck in "sending" shows as a notice on S6. Holds on a record (P10) are done by us by hand.
 
