@@ -12,7 +12,7 @@ How to read this: every link goes to the real screen in Refero that we studied. 
 
 - Signing becomes "type it, then ink it". The typed name lands on the pad as a blue stencil. The client traces it or signs their own way, or taps **Ink it for me**, which is the full route for keyboard and screen reader users. The record keeps the typed name, the ink and which way it was done.
 - Our own clay-style 3D objects sit in headlines and card corners. The pilot design's image rule needs that exception. Photos still must be real.
-- AffectUI (MIT licence) supplies the switch, text field, buttons and decision inbox. It needs React 19, so it adds about 60 KB to pages that use it, and signing must still work by typing if scripts fail.
+- AffectUI (MIT licence) supplies the switch, text field, buttons and decision inbox. It needs React 19, so it adds weight to pages that use it (the whole prototype script is about 90 KB compressed), and signing must still work by typing if scripts fail.
 
 Behaviour gaps from the last review, to close in the same rewrite: red final step on Cancel, Decline and Refund only; Payment problem and undecided deposits as main actions on S6; pinned money rows on S1; **Mark as returned** for cash and e-transfer, owners only; a printed record for Done on paper; C10 when no deposit is owed; "Guardian's phone" on a minor's printed record; what the Closed list looks like.
 
