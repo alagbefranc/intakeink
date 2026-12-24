@@ -241,6 +241,11 @@ The companion UI spec, `2026-12-24-intakeink-ui-design.md`, covers every screen,
 - Labels, not placeholders. Inputs at least 16px so iPhones do not zoom. Correct keyboards for phone and dates. Zoom is never disabled.
 - Press feedback on every button (100–160ms). Step changes under 300ms. The final tick is the only flourish. Nothing moves for people who ask for reduced motion.
 - Works without a mouse, with a screen reader, and with typed signatures.
+- **Images must look completely real, with no hint of AI [Owner].** In order of preference: the shop's own photos (studio, artists, real work); then licensed photographs by real photographers. If neither fits, the screen has no image, because every screen must work without one.
+  - Never use a generated image to show the shop, its artists, its clients, tattoos, piercings or healing. Clients would take it as the shop's real work.
+  - No illustrations, 3D renders, stock-looking smiles, plastic skin, fake ink or glossy gradients.
+  - Photos stay natural: real light, real skin texture, no heavy filters. Anyone recognisable has agreed to be shown.
+  - Images never slow the form: fixed space reserved, compressed, and none on the health, signing or payment steps.
 - Nothing jumps while loading. The client page should be usable in under 2 seconds on mid-range 4G.
 - Check worst cases: very long names, non-Latin names, a waiver several pages long, small screens, large text.
 
@@ -273,11 +278,12 @@ None of this blocks building with sample content. All of it blocks the first rea
 5. Minimum ages, and the ear-piercing guardian age.
 6. Its inspector's answer on electronic records, printed records fixed into the bound book, and electronic guardian signatures. Ask now; the answer decides how much paper stays.
 7. A printer staff can use from a phone.
-8. Its insurer's answer on ID copies, waiver wording, how long to keep records, and where data is stored.
+8. Its logo, and 5 to 10 real photos of the studio, artists and work, with permission from anyone recognisable.
+9. Its insurer's answer on ID copies, waiver wording, how long to keep records, and where data is stored.
 
 ## 15. Decided by the owner on 2026-12-24
 
-- **Storage: Cloudflare only, for now.** Canadian storage through a second provider was considered (about US$30 a month in total instead of US$5) and not chosen. The closest rival does promise Canadian storage to Canadian shops, so revisit this if the shop or its insurer asks for it (section 14, item 8), and before the second shop, because moving real records later is harder.
+- **Storage: Cloudflare only, for now.** Canadian storage through a second provider was considered (about US$30 a month in total instead of US$5) and not chosen. The closest rival does promise Canadian storage to Canadian shops, so revisit this if the shop or its insurer asks for it (section 14, item 9), and before the second shop, because moving real records later is harder.
 - **Look and motion: every page, component and animation is based on Refero research.** The companion UI spec records the references.
 
 ## Sources
